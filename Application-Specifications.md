@@ -23,7 +23,7 @@ Prototypes:
     * editItem (Triggers the item editing mode by matching with the correct ID)
     * editItemSave (Finishes the item editing mode successfully and saves the change by using matched ID)
     * editItemCancel (Cancels the item editing mode)
-removeItem (By giving it an ID it'll find the DOM element matching that ID, remove it from the DOM and also remove it from storage.)
+    * removeItem (By giving it an ID it'll find the DOM element matching that ID, remove it from the DOM and also remove it from storage.)
     * removeCompletedItems (Removes all completed tasks from the DOM and storage.)
     * toggleComplete (Gives ID and updates the state of completeness of task in the storage)
     * toggleAll (Changes the state of completeness of the tasks: on/off. Just pass in the event object)
@@ -48,117 +48,32 @@ Prototypes:
     * removeAll (WARNING: Will remove ALL data from storage)
     * getCount (Returns a count of all todos)
 
-Store
+### Store
 
-Creates a new client side storage object and will create an empty collection if no collection already exists.
+Creates a new client-side storage object and will create an empty collection if no collection already exists.
 
-Parameters
+   * find (Finds items based on a query given as a JS object)
+   * findAll (Will retrieve all data from the collection)
+   * save (Will save the given data to the DB. If no item exists it will create a new item, otherwise, it'll simply update an existing item's properties)
+   * remove (Will remove an item from the Store based on its ID)
+   * drop (Will drop all storage and start fresh)
 
-    name string The name of our DB we want to use
-    callback function Our fake DB uses callbacks because in real life you probably would be making AJAX calls
-
-find
-
-Finds items based on a query given as a JS object
-
-Parameters
-
-    query object The query to match against (i.e. {foo: 'bar'})
-    callback function The callback to fire when the query has completed running
-
-Examples
-
-db.find({foo: 'bar', hello: 'world'}, function (data) {
- // data will return any items that have foo: bar and
- // hello: world in their properties
-});
-
-findAll
-
-Will retrieve all data from the collection
-
-Parameters
-
-    callback function The callback to fire upon retrieving data
-
-save
-
-Will save the given data to the DB. If no item exists it will create a new item, otherwise it'll simply update an existing item's properties
-
-Parameters
-
-    updateData object The data to save back into the DB
-    callback function The callback to fire after saving
-    id number An optional param to enter an ID of an item to update
-
-remove
-
-Will remove an item from the Store based on its ID
-
-Parameters
-
-    id number The ID of the item you want to remove
-    callback function The callback to fire after saving
-
-drop
-
-Will drop all storage and start fresh
-
-Parameters
-
-    callback function The callback to fire after dropping the data
-
-Template
+### Template
 
 Sets up defaults for all the Template methods such as a default template
-show
 
-Creates an
-HTML string and returns it for placement in your app.
+   * show (Creates an <li> HTML string and returns it for placement in your app. NOTE: In real life you should be using a templating engine such as Mustache or Handlebars, however, this is a vanilla JS example)
+   * itemCounter (Displays a counter of how many to-dos are left to complete)
+   * clearCompletedButton (Updates the text within the "Clear completed" button)
 
-NOTE: In real life you should be using a templating engine such as Mustache or Handlebars, however, this is a vanilla JS example.
-
-Parameters
-
-    data object The object containing keys you want to find in the template to replace.
-
-Examples
-
-view.show({
-id: 1,
-title: "Hello World",
-completed: 0,
-});
-
-Returns string HTML String of an
-element
-
-itemCounter
-
-Displays a counter of how many to dos are left to complete
-
-Parameters
-
-    activeTodos number The number of active todos.
-
-Returns string String containing the count
-clearCompletedButton
-
-Updates the text within the "Clear completed" button
-
-Parameters
-
-    completedTodos [type] The number of completed todos.
-
-Returns string String containing the count
-View
-
+### View
+     
 View that abstracts away the browser's DOM completely. It has two simple entry points:
 
-    bind(eventName, handler) Takes a todo application event and registers the handler
-    render(command, parameterObject) Renders the given command with the options
+    * bind(eventName, handler) Takes a todo application event and registers the handler
+    * render(command, parameterObject) Renders the given command with the options
 
-Parameters
+### Helpers
 
-    template
+Queries the selectors and encapsulating the DOM
 
