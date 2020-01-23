@@ -17,8 +17,8 @@ The actions and user interactions are carried out by the JavaScript files.
     * model.js (Data management methods are defined)
     * view.js (Defines methods for displaying data)
 
-Additional files
+### Supplementary files
 
-    store.js delivers sample data storage solution
-    template.js delivers template function to display list items, change button states, escape characters
-    helpers.js deliver helper functions for DOM elements - querying, wrapping, delegating events
+    * store.js (Delivers sample data storage solution)
+    * template.js (Delivers template function for displaying list items and changing button states)
+    * helpers.js (Deliver helper functions for DOM elements)
