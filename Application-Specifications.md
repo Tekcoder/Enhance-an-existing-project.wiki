@@ -1,14 +1,14 @@
-## Todo
+# Todo
 
 It creates a new Todo list.
 
 ## An in-depth analytical description of all functions:
 
-# Controller Object
+### Controller Object
 
 It controls and regulates interactions between Model and View.
 
-# Parameters
+### Parameters
 
     * model object The model instance
     * view object The view instance
@@ -31,73 +31,22 @@ removeItem (By giving it an ID it'll find the DOM element matching that ID, remo
     * _filter (Re-filters the todo items, based on the active route.)
     * _updateFilterState (Simply updates the filter nav's selected states)
 
-Model
+### Model
 
-Creates a new Model instance and hooks up the storage.
+Creates a new Model instance and connects it with the storage.
 
-Parameters
+### Parameters
 
-    storage object A reference to the client side storage class
+    storage object (manages data storage through the use of local session storage)
 
-create
+Prototypes:
 
-Creates a new todo model
-
-Parameters
-
-    title string? The title of the task
-    callback function? The callback to fire after the model is created
-
-read
-
-Finds and returns a model in storage. If no query is given it'll simply return everything. If you pass in a string or number it'll look that up as the ID of the model to find. Lastly, you can pass it an object to match against.
-
-Parameters
-
-    query (string | number | object)? A query to match models against
-    callback function? The callback to fire after the model is found
-
-Examples
-
-model.read(1, func); // Will find the model with an ID of 1
-model.read('1'); // Same as above
-//Below will find a model with foo equalling bar and hello equalling world.
-model.read({ foo: 'bar', hello: 'world' });
-
-update
-
-Updates a model by giving it an ID, data to update, and a callback to fire when the update is complete.
-
-Parameters
-
-    id number The id of the model to update
-    data object The properties to update and their new value
-    callback function The callback to fire when the update is complete.
-
-remove
-
-Removes a model from storage
-
-Parameters
-
-    id number The ID of the model to remove
-    callback function The callback to fire when the removal is complete.
-
-removeAll
-
-WARNING: Will remove ALL data from storage.
-
-Parameters
-
-    callback function The callback to fire when the storage is wiped.
-
-getCount
-
-Returns a count of all todos
-
-Parameters
-
-    callback
+    * create (Creates a new todo model)
+    * read (Finds and returns a model in storage. If no query is given it'll simply return everything. If you pass in a string or number it'll look that up as the ID of the model to find. Lastly, you can pass it an object to match against.)
+    * update (Updates a model by giving it an ID, data to update, and a callback to fire when the update is complete)
+    * remove (Removes a model from storage)
+    * removeAll (WARNING: Will remove ALL data from storage)
+    * getCount (Returns a count of all todos)
 
 Store
 
