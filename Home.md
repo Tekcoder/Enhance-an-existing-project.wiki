@@ -12,7 +12,7 @@ It has a simple and minimalistic design and supports the following functionaliti
 
 The functional app can be seen here working here:
 
-tekcoder.github.io/todo-list-app
+https://tekcoder.github.io/Enhance-an-existing-project/
 
 The app repository is available here:
 
