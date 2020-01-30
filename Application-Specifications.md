@@ -7,6 +7,7 @@ It creates a new Todo list.
 ### Controller Object
 
 It controls and regulates interactions between Model and View.
+Takes a model and view and acts as the controller between them
 
 ### Parameters
 
@@ -16,17 +17,17 @@ It controls and regulates interactions between Model and View.
 Prototypes:
 
     * setView (Loads and initialize the view)
-    * showAll (An event that's triggered on load, gets and displays all items in the todo-list)
-    * showActive (Renders all active and uncompleted tasks)
-    * showCompleted (Renders completed tasks)
-    * addItem (Creates new todo task after passing in the event object, then it handles the DOM insertion thereby saving the new item in the local storage by adding ID)
-    * editItem (Triggers the item editing mode by matching with the correct ID)
-    * editItemSave (Finishes the item editing mode successfully and saves the change by using matched ID)
+    * showAll (An event to fire on load. Will get all items and display them in the todo-list)
+    * showActive (Renders all active tasks)
+    * showCompleted (Renders all completed tasks)
+    * addItem (An event to fire whenever you want to add an item. Simply pass in the event object and it'll handle the DOM insertion and saving of the new item.)
+    * editItem (Triggers the item editing mode)
+    * editItemSave (Finishes the item editing mode successfully)
     * editItemCancel (Cancels the item editing mode)
     * removeItem (By giving it an ID it'll find the DOM element matching that ID, remove it from the DOM and also remove it from storage.)
     * removeCompletedItems (Removes all completed tasks from the DOM and storage.)
-    * toggleComplete (Gives ID and updates the state of completeness of task in the storage)
-    * toggleAll (Changes the state of completeness of the tasks: on/off. Just pass in the event object)
+    * toggleComplete (Give it an ID of a model and a checkbox and it will update the item in storage based on the checkbox's state.)
+    * toggleAll (Will toggle ALL checkboxes' on/off state and completeness of models. Just pass in the event object.)
     * _updateCount (Updates the pieces of the page which change depending on the remaining number of todos.
     * _filter (Re-filters the todo items, based on the active route.)
     * _updateFilterState (Simply updates the filter nav's selected states)
