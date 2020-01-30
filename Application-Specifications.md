@@ -62,7 +62,7 @@ Creates a new client-side storage object and will create an empty collection if 
 
 Sets up defaults for all the Template methods such as a default template
 
-   * show (Creates an <li> HTML string and returns it for placement in your app. NOTE: In real life you should be using a templating engine such as Mustache or Handlebars, however, this is a vanilla JS example)
+   * show (Creates an HTML string and returns it for placement in your app. NOTE: In real life you should be using a templating engine such as Mustache or Handlebars, however, this is a vanilla JS example)
    * itemCounter (Displays a counter of how many to-dos are left to complete)
    * clearCompletedButton (Updates the text within the "Clear completed" button)
 
