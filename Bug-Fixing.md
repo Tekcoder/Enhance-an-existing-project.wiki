@@ -35,9 +35,9 @@ found on line 83
 
 replaced with
 
-  `var isDuplicate = true;
+  `var isDuplicate = true;`
 
-  while (isDuplicate){
+  `while (isDuplicate){
     for (var i = 0; i < 6; i++) {
       newId += charset.charAt(Math.floor(Math.random() * charset.length));
     }
