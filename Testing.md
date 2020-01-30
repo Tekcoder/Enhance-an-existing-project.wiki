@@ -4,18 +4,18 @@ We were required to add some tests to already written ones. New tests checked th
 *      should show entries on start-up
          the ‘todo’ array should be empty when the application starts
 *     should show active entries’
-         the completed tasks which are set to false (completed = false)
+         the completed tasks which are set to false i.e. (completed = false)
 *     should show completed entries'
-         the completed tasks which are set to true (completed = true)
-*     should show the content block when todos exist
-         create a list of the tasks, when they exist
+         the completed tasks which are set to true i.e. (completed = true)
+*     should highlight "Active" filter when switching to active view
+         sets 'active' when an entry is added into the input
 *     should highlight "All" filter by default'
-         sets 'all' as default, takes total count, even if it's empty
+         sets 'all' as the default state
 *     should toggle all todos to completed'
-         updates all tasks as completed (model component)
+         updates all tasks as completed 
 *     should update the view'
-         updates the status as completed (view component)
+         updates the status as completed 
 *     should add a new todo to the model'
-         adds new task to the list
+         adds a new entry to the list
 *     should remove an entry from the model'
-         removes todo task (model component), empty array
+         removes todo entry
